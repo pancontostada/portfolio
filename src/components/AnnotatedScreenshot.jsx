@@ -4,7 +4,7 @@ import ZoomImage from './ZoomImage.jsx'
 
 // Screenshots with numbered pins; the panel beside them explains the selected pin.
 // Clicking a screenshot away from the pins opens it enlarged, without pins, like any ZoomImage.
-// A note can set its own image (and alt); each image is shown once, stacked in the order its first note appears.
+// A note's quotes are optional. A note can set its own image (and alt); each image is shown once, stacked in the order its first note appears.
 export default function AnnotatedScreenshot({image, alt, notes, showPhotos}){
 
     const [current, setCurrent] = useState(0)
@@ -50,7 +50,7 @@ export default function AnnotatedScreenshot({image, alt, notes, showPhotos}){
                 <p className='m-0 text-xs font-bold uppercase tracking-widest text-brand'>{current + 1} of {notes.length}</p>
                 <h3 className='mt-1 mb-2 text-xl'>{note.title}</h3>
                 <p className='m-0 text-base leading-7 md:text-base'>{note.text}</p>
-                {note.quotes.map(quote => (
+                {note.quotes?.map(quote => (
                     <figure key={quote.name} className='m-0 mt-4 grid grid-cols-[40px_1fr] gap-x-3'>
                         <Avatar src={quote.photo} name={quote.name} showPhoto={showPhotos} className='size-10'/>
                         <div>

@@ -41,6 +41,8 @@ import CaseStudyHeader from '../components/CaseStudyHeader.jsx'
 import SearchCandle from '../components/SearchCandle.jsx'
 import ZoomImage from '../components/ZoomImage.jsx'
 import AnnotatedScreenshot from '../components/AnnotatedScreenshot.jsx'
+import Beat from '../components/Beat.jsx'
+import ReadingModeToggle from '../components/ReadingModeToggle.jsx'
 
 const skimSections = [
     {id: 'skim-problem', label: 'The problem'},
@@ -137,16 +139,6 @@ const skimAnnotations = [
     {...filtersNote, x: 14, y: 31},
 ]
 
-function Beat({number, label, title, children}){
-    return(
-        <div className='border-b border-line py-10'>
-            <p className='m-0 text-xs font-bold uppercase tracking-widest text-brand md:text-xs'>{number} · {label}</p>
-            <h2 className='mt-2 mb-4'>{title}</h2>
-            {children}
-        </div>
-    )
-}
-
 function Callout({label, children}){
     return(
         <div className='mt-6 max-w-2xl rounded-xl bg-brand-soft px-6 py-5'>
@@ -162,8 +154,6 @@ export default function Search(){
     const [showPhotos, setShowPhotos] = useState(false)
     const [isSkim, setIsSkim] = useState(true)
     const [candleReplay, setCandleReplay] = useState(0)
-
-    const modeButton = isActive => `rounded-full px-4 py-1.5 text-sm font-semibold cursor-pointer ${isActive ? 'bg-white text-ink shadow-sm' : 'text-body hover:text-ink'}`
 
     // Shared by the full story and skim mode.
     const scenarioIntro = <p className='max-w-2xl'>Imagine you're a lab tech. A doctor suspects a patient's immune system is attacking their brain and has just drawn spinal fluid. It's up to you to find out what temperature the sample has to be kept at.</p>
@@ -193,13 +183,7 @@ export default function Search(){
                     {label: 'Methods', value: '18 user interviews, 3 co-creation sessions, 3 usability tests, rapid Figma prototyping, competitive analysis, A/B testing'},
                 ]}
             >
-                <div className='flex flex-wrap items-center gap-3'>
-                    <p className='m-0 text-sm md:text-sm'>Reading mode</p>
-                    <div role='group' aria-label='Reading mode' className='inline-flex rounded-full bg-tint p-1'>
-                        <button type='button' aria-pressed={isSkim} onClick={() => setIsSkim(true)} className={modeButton(isSkim)}>Skim · 1 min</button>
-                        <button type='button' aria-pressed={!isSkim} onClick={() => setIsSkim(false)} className={modeButton(!isSkim)}>Full story</button>
-                    </div>
-                </div>
+                <ReadingModeToggle isSkim={isSkim} onChange={setIsSkim}/>
                 <PhotoUnlock isUnlocked={isUnlocked} onUnlock={() => { setIsUnlocked(true); setShowPhotos(true) }} showPhotos={showPhotos} onShowPhotosChange={setShowPhotos}/>
             </CaseStudyHeader>
 

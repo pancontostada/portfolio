@@ -1,6 +1,12 @@
 // Opens a case study with the summary a recruiter can read in 20 seconds.
-// Without a summary, the facts spread across the card. A hero, if given, sits above the title.
-export default function CaseStudyHeader({kicker, title, subtitle, summary, note, facts, image, imageAlt, hero, children}){
+// Children, like a reading-mode toggle, sit under the summary card and above the image.
+// Without a summary, the facts spread across the card, with the note below them. A hero, if given, sits above the title.
+// imageClassName sets how the image fits its box, which is at most 28rem tall.
+export default function CaseStudyHeader({kicker, title, subtitle, summary, note, facts, image, imageAlt, imageClassName = 'object-cover object-top', hero, children}){
+
+    const noteText = note && <p className='m-0 text-sm leading-6 text-muted md:text-sm'>{note}</p>
+    const factColumns = facts.length > 3 ? 'md:grid-cols-2' : 'md:grid-cols-[1fr_1.4fr_1.6fr]'
+
     return(
         <section className='pt-14 md:pt-20 mb-0'>
             {hero && <div className='mb-10'>{hero}</div>}
@@ -11,10 +17,10 @@ export default function CaseStudyHeader({kicker, title, subtitle, summary, note,
                 {summary && (
                     <div>
                         <p className='m-0 text-lg leading-8 text-ink'>{summary}</p>
-                        {note && <p className='m-0 mt-4 text-sm leading-6 text-muted md:text-sm'>{note}</p>}
+                        {note && <div className='mt-4'>{noteText}</div>}
                     </div>
                 )}
-                <dl className={`m-0 grid gap-4 ${summary ? '' : 'md:grid-cols-[1fr_1.4fr_1.6fr] md:gap-8'}`}>
+                <dl className={`m-0 grid gap-4 ${summary ? '' : `${factColumns} md:gap-8`}`}>
                     {facts.map(({label, value}) => (
                         <div key={label}>
                             <dt className='text-xs font-bold uppercase tracking-widest text-muted'>{label}</dt>
@@ -22,9 +28,10 @@ export default function CaseStudyHeader({kicker, title, subtitle, summary, note,
                         </div>
                     ))}
                 </dl>
+                {!summary && noteText}
             </div>
-            {image && <img src={image} alt={imageAlt} className='mt-8 w-full max-h-[28rem] object-cover object-top rounded-2xl border border-line'/>}
             {children && <div className='mt-8 flex flex-col gap-4'>{children}</div>}
+            {image && <img src={image} alt={imageAlt} className={`mt-8 w-full max-h-[28rem] rounded-2xl border border-line ${imageClassName}`}/>}
         </section>
     )
 }

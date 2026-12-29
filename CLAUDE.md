@@ -24,12 +24,13 @@ There is no test suite. Verify changes in a browser at desktop (~1440px) and pho
 - `src/App.jsx` defines routes; every page renders inside `src/components/Layout.jsx`. Layout owns the sticky header, the reading-progress bar and the `NextProject` card on `/projects/*`, the scroll reset on navigation, and the contact footer.
 - `src/projects.js` is the single ordered list of case studies. It drives the Selected work list on Home and the "next case study" card at the end of each case study, which wraps from the last back to the first. To add a case study, create the page, add a route under `projects` in `App.jsx`, and add an entry to `projects.js`.
 - `src/siteConfig.js` holds contact links (email, LinkedIn, `/resume.pdf` in `public/`). An empty value hides that link.
-- Case study pages share a pattern: `CaseStudyHeader` (summary plus facts), then `TableOfContents`, which takes a `sections` array whose `id`s must match the `id`s on the page's `<section>` elements; it tracks the active section on scroll.
+- Case study pages share a pattern: `CaseStudyHeader` (facts, with an optional summary and note), then `TableOfContents`, which takes a `sections` array whose `id`s must match the `id`s on the page's `<section>` elements; it tracks the active section on scroll.
+- Search, Design System (`MclDs.jsx`) and Usability Testing (`MclResearch.jsx`) have a reading mode: `ReadingModeToggle` in the header swaps the full story for a skim version, shown by default, with two `Beat`s (The problem, The solution) and their own `skimSections`. The solution pins notes on a final screen with `AnnotatedScreenshot`; a note's `quotes` are optional, and a note can bring its own `image`. Content used in both versions lives in constants so it isn't duplicated.
 - Images live in `src/assets/<page>/` and are imported, not referenced by URL.
 
 ### Search case study specifics (`src/pages/Search.jsx`)
 
-- **Skim mode:** the reading-mode toggle swaps the full story for a separate two-section version (The problem, The solution) with its own `TableOfContents` sections. Content used in both, like the scenario intro and the key quotes, lives in constants at the top of the component. The skim solution uses `skimAnnotations`, pinned on the final results page with the AI Overview.
+- **Skim mode:** the skim solution uses `skimAnnotations`, pinned on the final results page with the AI Overview. Shared content, like the scenario intro and the key quotes, lives in constants at the top of the component.
 - **Participant privacy:** `UserQuote` shows an illustration (`Portrait.jsx`, with features defined in `src/participants.js`, keyed by the lowercased participant name) until `PhotoUnlock`'s password is entered. After that, an Illustrations | Photos toggle appears. The password check is client-side only; it hides faces from casual viewers but doesn't secure the image files.
 
 ## Styling
